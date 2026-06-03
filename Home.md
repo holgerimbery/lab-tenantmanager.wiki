@@ -6,13 +6,13 @@ Welcome to the Lab Tenant Manager documentation.
 
 | Page | Description |
 |------|-------------|
-| [Architecture](Architecture.md) | System design, components, and data flow |
-| [App Registration](App-Registration.md) | Step-by-step Entra ID app registration guide |
-| [Deployment](Deployment.md) | Full infrastructure deployment walkthrough |
-| [Configuration Reference](Configuration-Reference.md) | All environment variables and secrets |
-| [Onboarding a Lab Tenant](Onboarding-a-Lab-Tenant.md) | How to add and manage lab tenants |
-| [Troubleshooting](Troubleshooting.md) | Common errors and fixes |
-| [Changelog](Changelog.md) | Version history |
+| [Architecture](Architecture) | System design, components, and data flow |
+| [App Registration](App-Registration) | Step-by-step Entra ID app registration guide |
+| [Deployment](Deployment) | Full infrastructure deployment walkthrough |
+| [Configuration Reference](Configuration-Reference) | All environment variables and secrets |
+| [Onboarding a Lab Tenant](Onboarding-a-Lab-Tenant) | How to add and manage lab tenants |
+| [Troubleshooting](Troubleshooting) | Common errors and fixes |
+| [Changelog](Changelog) | Version history |
 
 ## Quick Start
 
