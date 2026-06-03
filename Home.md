@@ -16,12 +16,4 @@ Welcome to the Lab Tenant Manager documentation.
 
 ## Quick Start
 
-→ See the main [README](../README.md) for a condensed 4-step deployment guide.
-
----
-
-> **Wiki submodule note:** Once you initialize the GitHub wiki (visit the Wiki tab and create the first page),
-> you can migrate these docs there and attach the wiki as a submodule:
-> ```bash
-> git submodule add https://github.com/holgerimbery/lab-tenantmanager.wiki.git docs
-> ```
+→ See the main [README](https://github.com/holgerimbery/lab-tenantmanager#readme) for a condensed 4-step deployment guide.
