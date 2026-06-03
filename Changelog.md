@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+All releases are published on the [Releases page](https://github.com/holgerimbery/lab-tenantmanager/releases).
+
+---
 
 ## [1.0.0] — Initial Release
 
