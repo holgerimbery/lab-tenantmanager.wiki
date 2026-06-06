@@ -23,6 +23,22 @@ All environment variables for the Container App.
 | `PP_DEFAULT_LANGUAGE` | LCID integer for new environments | `1033` | `1033` (English), `1031` (German) |
 | `USAGE_LOCATION` | ISO 3166-1 alpha-2 country for Entra ID user `usageLocation` | `DE` | `DE`, `US`, `GB` — required for license assignment |
 
+## Access Control Variables
+
+New access model:
+
+- **Master Admin** — sees and manages all tenants. Configured via `TENANT_MASTER_ADMIN_EMAILS`.
+- **Tenant Admin** — can access and manage only the tenants they onboarded or were explicitly granted access to. Configured via `TENANT_ADMIN_EMAILS`.
+- **Tenant ownership** — the user who onboards a tenant automatically becomes its manager.
+- **Delegated management** — a tenant admin can share management rights with other admins directly from the tenant detail page.
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `TENANT_ADMIN_EMAILS` | Comma-separated allow-list of tenant admin email addresses | `user1@example.com,user2@example.com` |
+| `TENANT_MASTER_ADMIN_EMAILS` | Comma-separated allow-list of master admin email addresses | `masteradmin@example.com` |
+
+If neither variable is set, the previous behavior is preserved for backward compatibility: all authenticated users are allowed.
+
 ## Auto-wired Variables (set by Bicep)
 
 These are set automatically during deployment and should not be changed manually:

@@ -14,6 +14,7 @@ az ad signed-in-user show --query id -o tsv
 ## Option A — Deploy to Azure Button
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fholgerimbery%2Flab-tenantmanager%2Fmain%2Fdeploy%2Fazuredeploy.json)
+> ⚠️ Before deploying, complete the required setup in the main README: [Prerequisites](https://github.com/holgerimbery/lab-tenantmanager#prerequisites) and [Step 1 — App Registration](https://github.com/holgerimbery/lab-tenantmanager#step-1--app-registration).
 
 The portal wizard will ask for:
 - **Subscription** and **Resource Group** (create new or use existing)

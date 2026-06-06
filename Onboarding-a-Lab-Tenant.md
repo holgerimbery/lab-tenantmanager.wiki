@@ -8,6 +8,24 @@ After onboarding, the app uses app-only client credentials (MS Graph) and a stor
 
 ---
 
+## Admin Access Model
+
+- **Master Admin** — sees and manages all tenants. Configured via `TENANT_MASTER_ADMIN_EMAILS`.
+- **Tenant Admin** — can access and manage only the tenants they onboarded or were explicitly granted access to. Configured via `TENANT_ADMIN_EMAILS`.
+- **Tenant ownership** — the user who onboards a tenant automatically becomes its manager.
+- **Delegated management** — a tenant admin can share management rights with other admins directly from the tenant detail page.
+
+Environment variables:
+
+```bash
+TENANT_ADMIN_EMAILS=user1@example.com,user2@example.com
+TENANT_MASTER_ADMIN_EMAILS=masteradmin@example.com
+```
+
+If neither variable is set, the previous behavior is preserved for backward compatibility: all authenticated users are allowed.
+
+---
+
 ## Operator Steps
 
 ### 1. Add the Tenant
