@@ -22,6 +22,15 @@ All environment variables for the Container App.
 | `PP_DEFAULT_CURRENCY` | Currency code for new environments | `USD` | `EUR`, `USD`, `GBP` |
 | `PP_DEFAULT_LANGUAGE` | LCID integer for new environments | `1033` | `1033` (English), `1031` (German) |
 | `USAGE_LOCATION` | ISO 3166-1 alpha-2 country for Entra ID user `usageLocation` | `DE` | `DE`, `US`, `GB` — required for license assignment |
+| `PP_PAC_MACRO_REGION` | PAC CLI macro region used to create Developer environments. Only `unitedstates` is mapped automatically (`north-america`); set this for other regions | — | `eu-efta`, `europe-uk`, `emea`, `asia-pacific` |
+
+> The image ships PAC CLI 2.12.1 (`pac admin create --macro-region`). EU Data Boundary requires `eu-efta`. Keep `PP_DEFAULT_REGION` in the BAP format (`europe`).
+
+## Development Mode Variables
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DEVELOPMENT_WORKER_ENABLED` | Runs the development-environment worker next to the web server. Required for [development tenants](Development-Environments). Set by the ARM template | `true` |
 
 ## Access Control Variables
 
@@ -51,6 +60,7 @@ These are set automatically during deployment and should not be changed manually
 | `COSMOS_DATABASE` | Bicep output — database name |
 | `COSMOS_CONTAINER` | Bicep output — container name |
 | `KEY_VAULT_URI` | Bicep output — Key Vault URI |
+| `DEVELOPMENT_WORKER_ENABLED` | Template (`true`) |
 
 > The app accepts both `KEY_VAULT_URI` and `KEY_VAULT_URL`. If you see `TypeError: Invalid URL` during onboarding, verify this variable is set.
 

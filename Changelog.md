@@ -4,7 +4,31 @@ All releases are published on the [Releases page](https://github.com/holgerimber
 
 ---
 
-## [1.0.0] — Initial Release
+## [0.7.0] — Development environment manager
+
+### Features
+- **Onboarding purpose choice** — pick *Workshop lab* or *Development environments*; after consent the app opens the setup wizard or the development checklist automatically
+- **Security-group participants** — use members of an existing Entra security group instead of created accounts; required licenses and free seats are checked against the member count (validate only or assign missing)
+- **Development environment manager** — group members sign in to a maker portal with their own accounts and create, renew and delete developer environments; region, quotas, DLP policies, retention and optional Managed Environment groups are enforced. See [Development Environments](Development-Environments)
+- **Mode column** on dashboard and tenant list
+- **Recovery** — retry a failed participant environment or Lab - Admin / Lab - Target without rerunning setup
+- **Safe cleanup and removal** — only resources the app created are deleted; removal is blocked while development environments exist
+- PAC CLI 2.12.1 with `--macro-region` (`PP_PAC_MACRO_REGION`), managed-governance polling, ALM pipelines guide
+
+### Upgrade notes
+- Add redirect URIs `/api/auth/adminconsent-callback` and `/api/auth/callback/tenant-maker`
+- Set `DEVELOPMENT_WORKER_ENABLED=true` (new ARM deployments set it automatically)
+
+---
+
+## [0.6.0] — Role-based tenant access
+
+- Master Admin / Tenant Admin model (`TENANT_MASTER_ADMIN_EMAILS`, `TENANT_ADMIN_EMAILS`), tenant ownership and delegated management
+- Fix: container startup crash (`EACCES: mkdir /app/.next/cache`)
+
+---
+
+## [0.5.0] — First public baseline
 
 ### Features
 - Multi-tenant onboarding via delegated consent flow

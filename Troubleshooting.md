@@ -100,6 +100,60 @@ az ad app show --id $CLIENT_ID --query web.redirectUris
 
 ---
 
+## A participant's environment failed
+
+Open **Lab Users** on the tenant page and click **Retry environment** for that user. It reuses the existing account and never creates duplicates. Don't rerun the setup wizard on a live tenant.
+
+---
+
+## Lab - Admin or Lab - Target is missing or failed
+
+Click **Retry Lab - Admin / Lab - Target environments** on the tenant page. The *Tenant-level environments* panel shows each step and its error.
+
+---
+
+## Developer environment creation fails outside the US
+
+**Cause:** PAC CLI needs a macro region for non-US regions.
+
+**Fix:** set `PP_PAC_MACRO_REGION` (for example `eu-efta` for the EU Data Boundary) — see [Configuration Reference](Configuration-Reference).
+
+---
+
+## Maker portal: member can't sign in
+
+**Cause:** the redirect URI `https://<fqdn>/api/auth/callback/tenant-maker` is missing from the app registration.
+
+**Fix:** add it together with all other redirect URIs — see [App Registration](App-Registration).
+
+---
+
+## Maker portal: member can't create an environment
+
+Open **Participants & development → Preview** and check that the member is in the security group, has the required licenses, and that the per-member and per-tenant quotas aren't exhausted.
+
+---
+
+## Development environments stay queued
+
+**Cause:** the development worker isn't running.
+
+**Fix:**
+
+```bash
+az containerapp update -n ca-ltm -g rg-lab-tenant-manager --set-env-vars DEVELOPMENT_WORKER_ENABLED=true
+```
+
+Keep `minReplicas` at 1.
+
+---
+
+## Removing a development tenant returns 409
+
+Delete all development environments on **Participants & development** first, then remove the tenant.
+
+---
+
 ## Viewing Container App Logs
 
 ```bash

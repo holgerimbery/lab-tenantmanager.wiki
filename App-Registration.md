@@ -24,8 +24,19 @@ FQDN=<your-container-app-fqdn>
 az ad app update --id $CLIENT_ID \
   --web-redirect-uris \
     "https://$FQDN/api/auth/callback/microsoft-entra-id" \
-    "https://$FQDN/api/auth/onboard-callback"
+    "https://$FQDN/api/auth/onboard-callback" \
+    "https://$FQDN/api/auth/adminconsent-callback" \
+    "https://$FQDN/api/auth/callback/tenant-maker"
 ```
+
+| URI | Purpose |
+|-----|---------|
+| `/api/auth/callback/microsoft-entra-id` | SaaS admin sign-in |
+| `/api/auth/onboard-callback` | Onboarding step 1 — delegated consent of the lab tenant Global Admin |
+| `/api/auth/adminconsent-callback` | Onboarding step 2 — admin consent for the application permissions |
+| `/api/auth/callback/tenant-maker` | Maker portal sign-in for [development tenants](Development-Environments) |
+
+> `az ad app update --web-redirect-uris` replaces the whole list — always pass all URIs.
 
 ## 3. Application Permissions (no signed-in user)
 

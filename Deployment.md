@@ -116,8 +116,20 @@ FQDN=<your-container-app-fqdn>
 az ad app update --id $CLIENT_ID \
   --web-redirect-uris \
     "https://$FQDN/api/auth/callback/microsoft-entra-id" \
-    "https://$FQDN/api/auth/onboard-callback"
+    "https://$FQDN/api/auth/onboard-callback" \
+    "https://$FQDN/api/auth/adminconsent-callback" \
+    "https://$FQDN/api/auth/callback/tenant-maker"
 ```
+
+## Development Worker
+
+The template sets `DEVELOPMENT_WORKER_ENABLED=true`, which runs the worker for [development environments](Development-Environments) next to the web server. Deployments created before v0.7.0 need it once:
+
+```bash
+az containerapp update -n $CA -g $RG --set-env-vars DEVELOPMENT_WORKER_ENABLED=true
+```
+
+Image updates keep existing environment variables.
 
 ## Updating to a New Version
 
@@ -126,9 +138,9 @@ az containerapp update -n $CA -g $RG \
   --image ghcr.io/holgerimbery/lab-tenant-manager:latest
 ```
 
-To pin to a specific tag:
+To pin to a specific tag (release tags use a `v` prefix):
 
 ```bash
 az containerapp update -n $CA -g $RG \
-  --image ghcr.io/holgerimbery/lab-tenant-manager:v1.2.0
+  --image ghcr.io/holgerimbery/lab-tenant-manager:v0.7.0
 ```

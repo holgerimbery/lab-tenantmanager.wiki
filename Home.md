@@ -11,6 +11,7 @@ Welcome to the Lab Tenant Manager documentation.
 | [Deployment](Deployment) | Full infrastructure deployment walkthrough |
 | [Configuration Reference](Configuration-Reference) | All environment variables and secrets |
 | [Onboarding a Lab Tenant](Onboarding-a-Lab-Tenant) | How to add and manage lab tenants |
+| [Development Environments](Development-Environments) | Security-group members create governed developer environments themselves (v0.7.0) |
 | [Troubleshooting](Troubleshooting) | Common errors and fixes |
 | [Changelog](Changelog) | Version history |
 

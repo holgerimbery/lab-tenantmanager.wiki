@@ -2,7 +2,7 @@
 
 ## Overview
 
-Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure Container App** in your operator Azure subscription. It manages Microsoft 365 lab tenants for Power Platform workshops.
+Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure Container App** in your operator Azure subscription. It manages Microsoft 365 lab tenants for Power Platform workshops and, since v0.7.0, governed self-service developer environments for members of a security group (see [Development Environments](Development-Environments)).
 
 ## System Diagram
 
@@ -32,6 +32,8 @@ Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure 
 │  • Assign licenses via security group                                │
 │  • Provision Power Platform Developer environments (with Dataverse)  │
 │  • Set Maker Welcome routing per user                                │
+│  • Development mode: members of an existing group sign in to the     │
+│    maker portal and create developer environments (DLP, quotas)      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -39,7 +41,7 @@ Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure 
 
 | Resource | Purpose |
 |----------|---------|
-| **Azure Container App** | Hosts the web application (`minReplicas: 1` — background jobs run in-process) |
+| **Azure Container App** | Hosts the web application (`minReplicas: 1` — background jobs and the development worker run in-process) |
 | **Container Apps Environment** | Networking boundary for the Container App |
 | **Azure Cosmos DB** (serverless) | Stores tenant records, workshop codes, lab users, audit log, onboarding sessions |
 | **Azure Key Vault** | Stores per-lab-tenant delegated refresh tokens, encrypted at rest by Azure |
@@ -51,6 +53,8 @@ Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure 
 |----------|--------|
 | Delegated token stored in Key Vault at onboarding | Dataverse bootstrap in Developer environments requires a licensed-user delegated token — app-only is insufficient |
 | `minReplicas: 1` | Background provisioning jobs run in-process; scaling to zero would lose queued work |
+| Durable development jobs | Development environment requests are stored in Cosmos DB and processed by a worker (`DEVELOPMENT_WORKER_ENABLED=true`) with leases, so a restart resumes them |
+| Own accounts in development mode | Makers sign in with their own work account (`/api/auth/callback/tenant-maker`); the app never stores their credentials |
 | Single multi-tenant app registration | One registration works across all lab tenants; each lab admin consents once |
 | Refresh token per tenant | Allows re-provisioning without requiring the global admin to consent again |
 | Operator-tenant mailbox for email | `*.onmicrosoft.com` senders are often blocked externally; operator-tenant mailboxes are trusted |
@@ -66,6 +70,8 @@ Container: `lab-data`, partition key: `/tenantId`
 | `labuser` | Provisioned user — environment info, XOR-encrypted initial password, participant email |
 | `audit` | Audit log entries per tenant (provisioned, email_resent, cleanup, etc.) |
 | `onboarding_session` | Short-lived OAuth state (TTL 1 h); deleted after callback |
+| participant settings | Per-tenant participant source (created accounts or existing group), required licenses and development policy |
+| development requests / jobs | Maker environment requests, their background jobs and leases, expiry and renewal state |
 
 ## Security Model
 
