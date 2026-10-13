@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Azure CLI ≥ 2.60 with Bicep: `az bicep install`
+- Azure CLI ≥ 2.60
 - Azure subscription (Contributor on target resource group)
 - Completed [App Registration](App-Registration.md) — you need `clientId` and `clientSecret`
 - Your Entra ID Object ID:
