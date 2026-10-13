@@ -158,6 +158,36 @@ Delete all development environments on **Participants & development** first, the
 
 ---
 
+## Deployment: Key Vault `BadRequest: enablePurgeProtection cannot be set to false`
+
+**Cause:** Azure Key Vault does not permit explicitly setting `enablePurgeProtection: false` if purge protection was already enabled on an existing/recovering vault, or if your Azure subscription has an Azure Policy requiring purge protection.
+
+**Fix:** Ensure you are using the latest template from the repository (`main` branch), which omits `enablePurgeProtection: false` and lets Azure handle purge protection according to your subscription policies.
+
+---
+
+## Deployment: Key Vault `SoftDeletedVaultDoesNotExist`
+
+**Cause:** You set the template parameter `kvRecovery` to `true`, but no soft-deleted Key Vault exists with that name (for example on a clean, first-time deployment).
+
+**Fix:**
+- Leave `kvRecovery` set to `false` (default) for initial deployments.
+- Only set `kvRecovery` to `true` when re-deploying to the same subscription and resource group using a `baseName` whose Key Vault was previously created and subsequently deleted (in soft-delete state).
+
+---
+
+## Prerequisite Script: `SSLCertVerificationError` during CLI/Bicep operations
+
+**Cause:** When operating behind a corporate proxy, VPN, or SSL-inspection appliance, Python or Azure CLI may fail to verify intermediate certificates for Microsoft download endpoints (e.g., `aka.ms`).
+
+**Fix:**
+- Note that Bicep is **not** required for deploying with the "Deploy to Azure" button or `deploy/azuredeploy.json` (ARM template).
+- If needed in your shell, export your organization's root CA certificate or point Python/Requests to your bundle:
+  ```powershell
+  $env:REQUESTS_CA_BUNDLE = "C:\path\to\corporate-ca-bundle.crt"
+  ```
+
+
 ## Viewing Container App Logs
 
 ```bash
