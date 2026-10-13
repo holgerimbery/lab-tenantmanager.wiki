@@ -21,6 +21,52 @@ is healthy. Check revision health and system logs before diagnosing a timeout.
 
 ---
 
+## Sign-in works but pages fail: `Required Header authorization is missing`
+
+**Symptoms:** The app starts and you can reach `/sign-in`, but loading the dashboard or
+onboarding fails and logs show `Required Header authorization is missing`.
+
+**Cause:** The application authenticates to Cosmos DB with the account key in the `COSMOS_KEY`
+environment variable. The ARM template does not set it (the bootstrap placeholder has no database
+access), so it must be configured during [Step 3](Deployment.md#configure-the-container-app).
+A healthy revision or an allocated FQDN does not prove database access.
+
+**Fix:** Store the Cosmos primary key as a secret and reference it, then confirm at `/admin`:
+
+```bash
+CA=ca-ltm
+RG=rg-lab-tenant-manager
+COSMOS=cosmos-ltm   # deployment output: cosmosAccountName
+
+COSMOS_KEY=$(az cosmosdb keys list -n $COSMOS -g $RG --type keys \
+  --query primaryMasterKey -o tsv)
+az containerapp secret set -n $CA -g $RG --secrets "cosmos-key=$COSMOS_KEY"
+az containerapp update -n $CA -g $RG --set-env-vars "COSMOS_KEY=secretref:cosmos-key"
+```
+
+Or re-run `deploy/scripts/configure-containerapp.ps1`, which sets this automatically.
+
+---
+
+## Can't reach the Admin Portal, or every user is treated as admin
+
+**Cause:** The operator signs in at `https://<fqdn>/sign-in` (the root URL redirects
+participants to `/redeem`), and the Admin dashboard is `https://<fqdn>/admin`. If
+`TENANT_MASTER_ADMIN_EMAILS` is unset, every authenticated user is treated as an admin for
+backward compatibility.
+
+**Fix:** Set the allow-list explicitly to your operator sign-in address:
+
+```bash
+az containerapp update -n ca-ltm -g rg-lab-tenant-manager \
+  --set-env-vars "TENANT_MASTER_ADMIN_EMAILS=admin@yourdomain.com"
+```
+
+> The **operator tenant** is where your admins sign in (your own tenant). A **lab tenant** is
+> the separate Microsoft 365 tenant you onboard for a workshop or development environments.
+
+---
+
 ## `TypeError: Invalid URL` during onboarding callback
 
 **Cause:** `KEY_VAULT_URI` environment variable is not set or is empty.

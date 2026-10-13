@@ -77,6 +77,6 @@ Container: `lab-data`, partition key: `/tenantId`
 
 - SaaS admin access restricted to operator tenant via `OPERATOR_TENANT_ID`
 - Lab tenant global admin credentials **never stored** — only a Key Vault-backed refresh token
-- Managed identity used for ACR pull and Key Vault access (no stored credentials)
+- Managed identity used for ACR pull and Key Vault access; Cosmos DB uses its account key and the app registration uses a client secret, both stored as Container App secrets (not plain environment variables)
 - Initial user passwords XOR-encrypted with `AUTH_SECRET` at rest
 - All Graph operations on lab tenants use app-only client credentials after onboarding

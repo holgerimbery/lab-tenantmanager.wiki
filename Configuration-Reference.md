@@ -8,6 +8,7 @@ All environment variables for the Container App.
 |----------|-------------|---------|
 | `AZURE_AD_CLIENT_ID` | App registration client ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
 | `AZURE_AD_CLIENT_SECRET` | App registration client secret (use `secretref:`) | *(secret ref)* |
+| `COSMOS_KEY` | Cosmos DB primary key — the app authenticates to Cosmos with this account key (use `secretref:`). Missing it causes `Required Header authorization is missing` | *(secret ref)* |
 | `OPERATOR_TENANT_ID` | Tenant GUID of the operator tenant (where admins sign in) | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
 | `NEXTAUTH_URL` | Full HTTPS URL of the Container App | `https://ca-ltm.livelyplant-….azurecontainerapps.io` |
 | `NEXTAUTH_SECRET` | Random 32-byte base64 string (use `secretref:`) | *(secret ref)* |
