@@ -1,5 +1,26 @@
 # Troubleshooting
 
+## Deployment: Container App revision times out with ACR 401
+
+**Symptoms:** `ContainerAppOperationError: Operation expired`, no ready revision,
+and system logs report an ACR token exchange `401` for managed identity `system`.
+
+**Cause:** Older templates configured ACR authentication before assigning the
+app's system identity `AcrPull`. The role assignment depended on app provisioning
+completing, but app provisioning waited for registry authentication.
+
+**Fix:** Redeploy using the latest template with the same resource group,
+`baseName`, and other parameters. It bootstraps a public hello-world image on port
+80 without registry credentials, then assigns `AcrPull`. Keep `kvRecovery=false`
+unless the vault is actually soft-deleted. Do not delete healthy resources.
+Complete [Deployment](Deployment.md#configure-the-container-app) to set secrets,
+switch to the application image, and change ingress to port 3000.
+
+`RunningStatus: Running` or an allocated FQDN alone does not prove that a revision
+is healthy. Check revision health and system logs before diagnosing a timeout.
+
+---
+
 ## `TypeError: Invalid URL` during onboarding callback
 
 **Cause:** `KEY_VAULT_URI` environment variable is not set or is empty.

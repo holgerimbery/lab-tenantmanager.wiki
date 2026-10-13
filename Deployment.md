@@ -97,6 +97,11 @@ az deployment group show \
 After deployment, set the remaining environment variables and secrets. The template already set
 both Power Platform region variables; do not overwrite them independently:
 
+The initial deployment runs Microsoft's public hello-world image on port 80 without
+ACR authentication. `AcrPull` is assigned after the app exists, avoiding a dependency
+cycle during initial provisioning. After configuring secrets, switch to the public
+Lab Tenant Manager image and ingress port 3000 as shown below.
+
 ```bash
 CA=ca-ltm          # from deployment output: containerAppName
 RG=rg-lab-tenant-manager
@@ -122,6 +127,10 @@ az containerapp update -n $CA -g $RG --set-env-vars \
   "AZURE_AD_CLIENT_SECRET=secretref:ad-client-secret" \
   "NEXTAUTH_SECRET=secretref:nextauth-secret" \
   "AUTH_SECRET=secretref:auth-secret"
+
+az containerapp ingress update -n $CA -g $RG --target-port 3000
+az containerapp update -n $CA -g $RG \
+  --image ghcr.io/holgerimbery/lab-tenant-manager:latest
 ```
 
 See [Configuration Reference](Configuration-Reference.md) for all available variables.
