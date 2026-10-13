@@ -1,5 +1,11 @@
 # App Registration
 
+> 💡 **Automated Setup (Recommended):** You can automate this entire step using the bootstrap script in the repository. It checks required modules and CLI tools, signs into your tenant, selects the subscription, creates the app registration, configures all Graph & Power Platform permissions, and generates the client secret without manual GUID copying.
+>
+> **PowerShell:** `.\deploy\scripts\setup-prerequisites.ps1`  
+> **Bash:** `./deploy/scripts/setup-prerequisites.sh`  
+> *(Secrets are printed to the console only — never committed to git.)*
+
 Create a **multi-tenant** app registration in your **operator tenant** (the tenant where your SaaS admins will sign in).
 
 ## 1. Create the Application
