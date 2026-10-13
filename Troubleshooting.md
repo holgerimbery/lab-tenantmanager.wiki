@@ -114,9 +114,13 @@ Click **Retry Lab - Admin / Lab - Target environments** on the tenant page. The 
 
 ## Developer environment creation fails outside the US
 
-**Cause:** PAC CLI needs a macro region for non-US regions.
+**Cause:** an older deployment lacks the PAC macro-region setting, or its region settings were overridden.
 
-**Fix:** set `PP_PAC_MACRO_REGION` (for example `eu-efta` for the EU Data Boundary) — see [Configuration Reference](Configuration-Reference).
+New deployments select `powerPlatformGeography` once and the template automatically sets both region
+variables — see [Deployment](Deployment.md). Check that the Container App has the corresponding
+`PP_DEFAULT_REGION` and `PP_PAC_MACRO_REGION`. Image-only updates preserve existing settings and do
+not retrofit missing configuration on older deployments. EU Data Boundary requires `eu-efta`;
+`europe-uk` and `emea` are broader boundaries.
 
 ---
 

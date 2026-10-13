@@ -21,6 +21,25 @@ The portal wizard will ask for:
 - **baseName** — 3–16 lowercase alphanumeric characters, prefix for all resource names
 - **location** — Azure region (defaults to resource group location)
 - **kvAdminObjectId** — your Entra ID Object ID (from the command above)
+- **powerPlatformGeography** — required approved Power Platform residency boundary; independent of Azure location
+
+Choose the geography once; the template automatically configures `PP_DEFAULT_REGION` and
+`PP_PAC_MACRO_REGION`. No manual Container App region setting is needed.
+
+| Geography | PAC boundary | Legacy BAP default |
+|----------|--------------|--------------------|
+| `north-america` | United States or Canada | `unitedstates` |
+| `the-americas` | North or South America | `unitedstates` |
+| `eu-efta` | EU/EFTA (EU Data Boundary) | `europe` |
+| `europe-uk` | EU/EFTA or UK; not UK-only or EUDB | `europe` |
+| `emea` | Europe, UK, Middle East or Africa | `europe` |
+| `asia-pacific` | Asia-Pacific | `australia` |
+
+The BAP default is a legacy location inside the selected boundary, not the exact datacenter PAC
+will choose. Australia avoids legacy `asia`, which can include Hong Kong outside the macro-region's
+current placement set. See [Microsoft's macro-region guidance](https://learn.microsoft.com/power-platform/admin/macro-regions).
+The PAC boundary applies across tenants in this deployment; use separate deployments for different
+required boundaries. Existing environments are not moved.
 
 ## Option B — Azure CLI
 
@@ -29,6 +48,7 @@ RESOURCE_GROUP=rg-lab-tenant-manager
 LOCATION=northeurope         # change to your preferred region
 BASE_NAME=ltm                # 3–16 lowercase alphanumeric
 KV_ADMIN_OID=<your-object-id>
+PP_GEOGRAPHY=eu-efta         # choose the approved geography from the table above
 
 # Create resource group
 az group create \
@@ -41,7 +61,8 @@ az deployment group create \
   --template-uri https://raw.githubusercontent.com/holgerimbery/lab-tenantmanager/main/deploy/azuredeploy.json \
   --parameters \
       baseName=$BASE_NAME \
-      kvAdminObjectId=$KV_ADMIN_OID
+      kvAdminObjectId=$KV_ADMIN_OID \
+      powerPlatformGeography=$PP_GEOGRAPHY
 ```
 
 Note the deployment outputs — you will need them in the next step:
@@ -73,7 +94,8 @@ az deployment group show \
 
 ## Configure the Container App
 
-After deployment, set environment variables and secrets:
+After deployment, set the remaining environment variables and secrets. The template already set
+both Power Platform region variables; do not overwrite them independently:
 
 ```bash
 CA=ca-ltm          # from deployment output: containerAppName
@@ -91,7 +113,6 @@ az containerapp update -n $CA -g $RG --set-env-vars \
   "OPERATOR_TENANT_ID=<your-operator-tenant-id>" \
   "NEXTAUTH_URL=https://<your-container-app-fqdn>" \
   "MAIL_SENDER_UPN=noreply@yourdomain.com" \
-  "PP_DEFAULT_REGION=europe" \
   "PP_DEFAULT_CURRENCY=EUR" \
   "PP_DEFAULT_LANGUAGE=1033" \
   "USAGE_LOCATION=DE"

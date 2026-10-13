@@ -18,13 +18,13 @@ All environment variables for the Container App.
 
 | Variable | Description | Default | Example |
 |----------|-------------|---------|---------|
-| `PP_DEFAULT_REGION` | Power Platform region for new environments | `unitedstates` | `europe`, `unitedstates`, `asia` |
+| `PP_DEFAULT_REGION` | Legacy BAP location derived automatically by the template from required `powerPlatformGeography` | Deployment choice | `europe`, `unitedstates`, `australia` |
 | `PP_DEFAULT_CURRENCY` | Currency code for new environments | `USD` | `EUR`, `USD`, `GBP` |
 | `PP_DEFAULT_LANGUAGE` | LCID integer for new environments | `1033` | `1033` (English), `1031` (German) |
 | `USAGE_LOCATION` | ISO 3166-1 alpha-2 country for Entra ID user `usageLocation` | `DE` | `DE`, `US`, `GB` — required for license assignment |
-| `PP_PAC_MACRO_REGION` | PAC CLI macro region used to create Developer environments. Only `unitedstates` is mapped automatically (`north-america`); set this for other regions | — | `eu-efta`, `europe-uk`, `emea`, `asia-pacific` |
+| `PP_PAC_MACRO_REGION` | PAC CLI boundary for environment creation, set automatically by the template from `powerPlatformGeography`; no post-deployment setting | Deployment choice | `eu-efta`, `europe-uk`, `emea`, `asia-pacific` |
 
-> The image ships PAC CLI 2.12.1 (`pac admin create --macro-region`). EU Data Boundary requires `eu-efta`. Keep `PP_DEFAULT_REGION` in the BAP format (`europe`).
+> The image ships PAC CLI 2.12.1 (`pac admin create --macro-region`). Choose the geography once during [Deployment](Deployment.md); the template wires both variables. EU Data Boundary requires `eu-efta`; `europe-uk` permits EU/EFTA or UK, not UK-only residency. Azure hosting location is independent. Image-only updates preserve old settings and do not add missing variables to older installations.
 
 ## Development Mode Variables
 
@@ -61,6 +61,8 @@ These are set automatically during deployment and should not be changed manually
 | `COSMOS_CONTAINER` | Bicep output — container name |
 | `KEY_VAULT_URI` | Bicep output — Key Vault URI |
 | `DEVELOPMENT_WORKER_ENABLED` | Template (`true`) |
+| `PP_DEFAULT_REGION` | Template (legacy BAP location derived from `powerPlatformGeography`) |
+| `PP_PAC_MACRO_REGION` | Template (`powerPlatformGeography`) |
 
 > The app accepts both `KEY_VAULT_URI` and `KEY_VAULT_URL`. If you see `TypeError: Invalid URL` during onboarding, verify this variable is set.
 
