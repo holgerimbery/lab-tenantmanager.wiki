@@ -92,6 +92,10 @@ Before running a workshop, use **Pre-flight checks** on the tenant detail page t
 2. The app hands out a **pre-provisioned** account with its own Developer environment.
 3. Credentials (username, password, Power Apps and Copilot Studio URLs) are shown on screen and sent by email.
 
+### Workshop sessions and participant support
+
+Workshop sessions can include time-limited instructor access. Participants can use a workspace associated with their session and a help board scoped to that session. Lifecycle updates are available in the app inbox; users can opt in to email notifications, which are sent through the operator mailbox when configured.
+
 ### A participant environment failed
 
 Open **Lab Users** and click **Retry environment** for that user. It reuses the account and never creates duplicates — don't rerun the setup wizard.
@@ -116,6 +120,8 @@ Power Platform delegated refresh tokens can expire (typically after 90 days of i
 - a security group the app created
 
 Existing users, existing security groups and environments the app did not create are never touched. Remove Tenant then deletes all app records (tenant config, lab users, codes, audit entries) after you type the domain to confirm.
+
+Review operational readiness snapshots and cleanup previews before cleanup. The audit and recovery timeline provides action history; operational holds are available for follow-up.
 
 > Development tenants: delete all development environments first — removal is blocked while any exist.
 >

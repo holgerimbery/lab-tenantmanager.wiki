@@ -4,6 +4,16 @@ All releases are published on the [Releases page](https://github.com/holgerimber
 
 ---
 
+## Recent functionality — beyond v0.7.0
+
+- **Workshop operations:** workshop sessions, time-limited instructor access, participant workspaces, and a session-scoped help board.
+- **Developer portal:** guided configuration readiness, read-only eligibility previews, admin diagnostics, per-user license repair, and safe environment recovery.
+- **Operational safeguards:** readiness snapshots, cleanup previews, audit and recovery timeline, holds, safe account saves, and confirmed initial cleanup.
+- **Starter kits and solutions:** reusable starter kits, a private global GitHub catalog, exact-commit imports, recoverable review-PR exports, and deletion of stored solution ZIPs. See [Starter Kits and Solutions](Starter-Kits-and-Solutions).
+- **Notifications and reliability:** an in-app lifecycle inbox, opt-in email notifications through the configured operator mailbox, permission and consent checks, delegated-email diagnostics, Graph throttling recovery, and durable license retries.
+
+---
+
 ## [0.7.0] — Development environment manager
 
 ### Features

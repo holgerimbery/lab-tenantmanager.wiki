@@ -26,10 +26,16 @@ Workshop and development tenants can run side by side in the same installation. 
    1. Pick the security group whose members may create environments.
    2. Tick the required license SKUs. Choose **Validate only** (default — members without a license are blocked) or **Assign missing**.
    3. Set the policy: region, name prefix, environments per member (1–3) and per tenant, at least one DLP policy GUID, retention days and renewal. Optionally require Managed Environments in an environment group with published rules.
-   4. Click **Save settings**, then **Preview** to see members, license status and free seats.
+   4. Save the configuration and use **Preview** for a read-only view of members, license status and free seats.
    5. Copy the **maker portal link** (`https://<fqdn>/sign-in?portal=developer`) and share it with the members.
 
 Existing tenants: open the tenant page → **Configure participants & development**.
+
+## Readiness and recovery
+
+The guided setup highlights configuration still needed before the maker portal is shared. The eligibility preview does not make changes; use it to review group membership, required licenses and available seats. Admin diagnostics help investigate configuration and permission or consent issues.
+
+When a member is blocked by a missing license, administrators can repair that member's license without repeating tenant setup. Safe environment recovery helps administrators address failed provisioning.
 
 ---
 
