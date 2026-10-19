@@ -1,6 +1,6 @@
 # Starter Kits and Solutions
 
-Lab Tenant Manager supports reusable starter kits and solution workflows for workshop and development work.
+MATE365 supports reusable starter kits and solution workflows for workshop and development work.
 
 ## Starter kits and catalog
 

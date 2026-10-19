@@ -2,7 +2,7 @@
 
 ## Overview
 
-"Onboarding" means giving Lab Tenant Manager permission to manage a Microsoft 365 lab tenant. It requires the lab tenant's **Global Admin** to consent once via a URL you generate.
+"Onboarding" means giving MATE365 permission to manage a Microsoft 365 lab tenant. It requires the lab tenant's **Global Admin** to consent once via a URL you generate.
 
 After onboarding, the app uses app-only client credentials (MS Graph) and a stored delegated Power Platform token (Key Vault) for all subsequent operations — no recurring access from the global admin.
 

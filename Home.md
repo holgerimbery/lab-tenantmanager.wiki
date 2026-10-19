@@ -1,6 +1,6 @@
-# Lab Tenant Manager — Documentation
+# MATE365 — Lab Tenant Manager — Documentation
 
-Welcome to the Lab Tenant Manager documentation.
+Welcome to the **MATE365 — Lab Tenant Manager** documentation.
 
 ## Contents
 

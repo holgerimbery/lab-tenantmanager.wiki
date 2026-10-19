@@ -2,7 +2,7 @@
 
 ## Overview
 
-Lab Tenant Manager is a multi-tenant SaaS web application running as an **Azure Container App** in your operator Azure subscription. It manages Microsoft 365 lab tenants for Power Platform workshops and, since v0.7.0, governed self-service developer environments for members of a security group (see [Development Environments](Development-Environments)).
+MATE365 is a multi-tenant SaaS web application running as an **Azure Container App** in your operator Azure subscription. It manages Microsoft 365 lab tenants for Power Platform workshops and, since v0.7.0, governed self-service developer environments for members of a security group (see [Development Environments](Development-Environments)).
 
 ## System Diagram
 

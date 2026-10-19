@@ -99,7 +99,7 @@ ACR authentication. `AcrPull` is assigned after the app exists, avoiding a depen
 cycle during initial provisioning. This placeholder is **not** the application — it has
 no secrets and no database access. Configuration turns it into the running application:
 it stores the secrets, sets the environment variables, switches ingress to port 3000 and
-replaces the placeholder with the Lab Tenant Manager image.
+replaces the placeholder with the MATE365 image.
 
 The template already set both Power Platform region variables; do not overwrite them.
 
