@@ -1,8 +1,8 @@
-# Onboarding a Lab Tenant
+# Onboarding a Tenant
 
 ## Overview
 
-"Onboarding" means giving MATE365 permission to manage a Microsoft 365 lab tenant. It requires the lab tenant's **Global Admin** to consent once via a URL you generate.
+"Onboarding" means giving **MATE365 — Tenant Manager** permission to manage a Microsoft 365 tenant for workshops, labs, or development environments. Both modes use the same onboarding flow. It requires the tenant's **Global Admin** to consent once via a URL you generate.
 
 After onboarding, the app uses app-only client credentials (MS Graph) and a stored delegated Power Platform token (Key Vault) for all subsequent operations — no recurring access from the global admin.
 
@@ -35,11 +35,11 @@ If neither variable is set, the previous behavior is preserved for backward comp
 3. Choose what the tenant is for:
    - **🎓 Workshop lab** — the app creates `labadmin*` accounts with their own environments; participants claim them with a workshop code.
    - **🛠️ Development environments** — members of an existing security group create governed developer environments themselves. See [Development Environments](Development-Environments).
-4. Enter the lab tenant's `*.onmicrosoft.com` domain and click **Generate Onboarding Link**.
+4. Enter the tenant's `*.onmicrosoft.com` domain and click **Generate Onboarding Link**.
 
 ### 2. Global Admin consent
 
-Send the link to the lab tenant's **Global Admin** (not your operator account). They open it, sign in to the lab tenant and grant consent for:
+Send the link to the tenant's **Global Admin** (not your operator account). They open it, sign in to that tenant and grant consent for:
 
 - Application permissions (Graph — User, Group, Directory, License)
 - Power Platform delegated permission (`User` scope)
@@ -106,7 +106,7 @@ Open **Lab Users** and click **Retry environment** for that user. It reuses the 
 Power Platform delegated refresh tokens can expire (typically after 90 days of inactivity) or may be missing if the global admin skipped Power Platform consent during onboarding.
 
 1. On the tenant detail page, click **🔄 Re-authorize Delegated Token**.
-2. A new consent URL is generated. Send it to the lab tenant Global Admin.
+2. A new consent URL is generated. Send it to the tenant's Global Admin.
 3. After they consent, the token in Key Vault is refreshed — no other tenant data is affected.
 
 ---

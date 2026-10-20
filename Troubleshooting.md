@@ -144,7 +144,7 @@ az containerapp show -n ca-ltm -g rg-lab-tenant-manager \
 
 ## Pre-flight check #4 fails — delegated token missing
 
-See [Onboarding a Lab Tenant → Re-authorizing an Expired Delegated Token](Onboarding-a-Lab-Tenant.md#re-authorizing-an-expired-delegated-token).
+See [Onboarding a Tenant → Re-authorizing an Expired Delegated Token](Onboarding-a-Lab-Tenant.md#re-authorizing-an-expired-delegated-token).
 
 ---
 

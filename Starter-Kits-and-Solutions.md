@@ -14,6 +14,6 @@ Stored solution ZIP files can be deleted when they are no longer needed.
 
 ## Related guidance
 
-- [Onboarding a Lab Tenant](Onboarding-a-Lab-Tenant) for workshop sessions and participant support.
+- [Onboarding a Tenant](Onboarding-a-Lab-Tenant) for shared onboarding, workshop sessions, and participant support.
 - [Development Environments](Development-Environments) for readiness previews and environment recovery.
 - [Changelog](Changelog) for recent functionality.

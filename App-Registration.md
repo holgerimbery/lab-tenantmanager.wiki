@@ -12,7 +12,7 @@ Create a **multi-tenant** app registration in your **operator tenant** (the tena
 
 ```bash
 az ad app create \
-  --display-name "Lab Tenant Manager" \
+  --display-name "MATE365 — Tenant Manager" \
   --sign-in-audience AzureADMultipleOrgs
 ```
 
@@ -38,7 +38,7 @@ az ad app update --id $CLIENT_ID \
 | URI | Purpose |
 |-----|---------|
 | `/api/auth/callback/microsoft-entra-id` | SaaS admin sign-in |
-| `/api/auth/onboard-callback` | Onboarding step 1 — delegated consent of the lab tenant Global Admin |
+| `/api/auth/onboard-callback` | Onboarding step 1 — delegated consent of the managed tenant's Global Admin |
 | `/api/auth/adminconsent-callback` | Onboarding step 2 — admin consent for the application permissions |
 | `/api/auth/callback/tenant-maker` | Maker portal sign-in for [development tenants](Development-Environments) |
 

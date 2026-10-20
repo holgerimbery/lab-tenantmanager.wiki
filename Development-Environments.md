@@ -1,6 +1,6 @@
 # Development Environments
 
-Since **v0.7.0** a tenant can run as a **development environment manager** instead of a workshop lab. Members of an existing Entra security group sign in with their **own** accounts and create Power Platform developer environments themselves. Licenses, quotas, region, DLP and retention are enforced by the app.
+**Development environment management** is one of the two equally supported modes in **MATE365 — Tenant Manager**, alongside workshop and lab management. Members of an existing Entra security group sign in with their **own** accounts and create Power Platform developer environments themselves. Licenses, quotas, region, DLP and retention are enforced by the app.
 
 Workshop and development tenants can run side by side in the same installation. Use separate tenants for each. The **Mode** column on the dashboard and tenant list shows each tenant's mode.
 
